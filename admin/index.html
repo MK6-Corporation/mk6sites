@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · MK6 Sites</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../assets/style.css?v=15">
+<link rel="stylesheet" href="admin.css?v=17">
+</head>
+<body class="admin">
+
+<!-- login -->
+<section id="login" class="login hidden">
+  <form id="login-form" class="login-box">
+    <img src="../assets/logo-mk6.png" alt="MK6" width="87" height="30">
+    <h1>Painel de pedidos</h1>
+    <p class="lead">Acesso restrito à equipe MK6.</p>
+    <label for="usuario">Usuário</label>
+    <input id="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password" required>
+    <label for="nome-eq">Seu nome <small class="muted">(aparece no histórico dos chamados)</small></label>
+    <input id="nome-eq" type="text" autocomplete="name" placeholder="Ex.: Ana">
+    <button class="btn btn-primary" type="submit">Entrar</button>
+    <p id="login-msg" class="msg" role="alert"></p>
+  </form>
+</section>
+
+<!-- app -->
+<div id="app" class="hidden">
+  <header class="bar-top">
+    <a class="brand" href="../index.html"><img src="../assets/logo-mk6.png" alt="MK6" width="87" height="30"><span class="brand-sub">Admin</span></a>
+    <div class="top-actions">
+      <span id="sync" class="sync" aria-live="polite"></span>
+      <label class="auto" title="Atualiza o painel sozinho">
+        <input type="checkbox" id="auto"> <span>Auto</span>
+        <select id="auto-int" aria-label="Intervalo da atualização automática">
+          <option value="30">30 s</option>
+          <option value="60" selected>1 min</option>
+          <option value="300">5 min</option>
+        </select>
+      </label>
+      <button class="btn btn-ghost sm" id="refresh" type="button">Atualizar</button>
+      <button class="btn btn-ghost sm" id="logout" type="button">Sair</button>
+    </div>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <div class="toolbar">
+    <input id="busca" type="search" placeholder="Buscar por empresa, nome, protocolo, WhatsApp...">
+    <div class="seg" id="f-tipo" role="group" aria-label="Filtrar por formulário">
+      <button type="button" data-v="" class="on">Todos</button>
+      <button type="button" data-v="Novos projetos">Novos projetos</button>
+      <button type="button" data-v="Alterações">Alterações</button>
+    </div>
+    <div class="seg" id="f-view" role="group" aria-label="Visualização">
+      <button type="button" data-v="kanban" class="on">Kanban</button>
+      <button type="button" data-v="lista">Lista</button>
+    </div>
+  </div>
+
+  <main id="kanban" class="kanban"></main>
+  <main id="lista" class="lista hidden"></main>
+  <p id="vazio" class="vazio hidden">Nenhum pedido encontrado.</p>
+</div>
+
+<!-- detalhe -->
+<div id="drawer-bg" class="drawer-bg hidden"></div>
+<aside id="drawer" class="drawer hidden" aria-modal="true" role="dialog" aria-labelledby="d-title">
+  <div class="drawer-head">
+    <div>
+      <span class="d-proto" id="d-proto"></span>
+      <h2 id="d-title"></h2>
+      <p id="d-sub" class="d-sub"></p>
+    </div>
+    <button class="x" id="d-close" type="button" aria-label="Fechar">✕</button>
+  </div>
+  <div class="drawer-body" id="d-body"></div>
+</aside>
+
+<script src="../assets/config.js?v=14"></script>
+<script src="admin.js?v=17"></script>
+<div id="toast" class="toast hidden" role="status"></div>
+</body>
+</html>

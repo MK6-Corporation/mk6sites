@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acompanhar pedido · MK6</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/style.css?v=15">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html"><img src="assets/logo-mk6.png" alt="MK6" width="87" height="30"><span class="brand-sub">Sites</span></a>
+    <a class="back" href="index.html">← Voltar</a>
+  </header>
+
+  <h1>Acompanhar pedido</h1>
+  <p class="lead">Digite o código do seu pedido para ver em que etapa ele está, abrir a prévia e aprovar.</p>
+
+  <form class="codigo-box" id="busca" novalidate>
+    <label for="codigo">Código do pedido<span class="hint">Está na mensagem de confirmação (ex.: NP-261217-104751-UZ ou ALT-261217-093000-AB).</span></label>
+    <div class="codigo-linha">
+      <input id="codigo" name="codigo" type="text" placeholder="NP-000000-000000-XX" autocomplete="off" spellcheck="false" autocapitalize="characters" required>
+      <button class="btn btn-primary" type="submit" id="buscar">Ver pedido</button>
+    </div>
+    <p class="codigo-msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+
+  <section class="acomp hidden" id="pedido" aria-live="polite">
+    <div class="acomp-topo">
+      <div>
+        <span class="acomp-tipo" id="p-tipo"></span>
+        <h2 id="p-titulo"></h2>
+        <p class="acomp-sub" id="p-sub"></p>
+      </div>
+      <span class="acomp-etapa" id="p-etapa"></span>
+    </div>
+
+    <ol class="passos" id="passos"></ol>
+
+    <div class="acomp-caixa" id="p-texto"></div>
+
+    <div class="actions hidden" id="p-acoes">
+      <a class="btn btn-primary hidden" id="p-previa" target="_blank" rel="noopener">Abrir a prévia</a>
+      <button class="btn btn-primary hidden" type="button" id="p-aprovar">Aprovar</button>
+      <a class="btn btn-ghost" id="p-ajustes">Pedir ajustes</a>
+    </div>
+
+    <div class="acomp-confirma hidden" id="confirma">
+      <p><strong>Confirmar aprovação?</strong> <span id="confirma-txt"></span></p>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="confirma-sim">Sim, aprovar</button>
+        <button class="btn btn-ghost" type="button" id="confirma-nao">Voltar</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>Dúvidas? <a id="zap-mk6" target="_blank" rel="noopener">Fale com a MK6 no WhatsApp</a>.</footer>
+</div>
+<script src="assets/config.js?v=14"></script>
+<script src="assets/acompanhar.js?v=14"></script>
+</body>
+</html>
